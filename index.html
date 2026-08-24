@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PUERICULTURA DRA SCHWARTZ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      /* Tema lilás */
+      --rosa1: #7e57c2;
+      --rosa2: #5e35b1;
+      --rosa3: #b39ddb;
+      --rosa-claro: #f3e5f5;
+      --bg: #f8f5ff;
+      --texto: #333;
+      --card: #ffffff;
+      --borda: #e0e0e0;
+
+      --risk-habitual: #e8f5e9;
+      --risk-inter: #fff3e0;
+      --risk-alto: #ffebee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--texto);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--rosa1), var(--rosa2));
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header small {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .tag-ubs {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    main {
+      padding: 16px;
+      max-width: 960px;
+      margin: 0 auto 24px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      border: 1px solid var(--borda);
+    }
+
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card h3 {
+      margin: 16px 0 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid #d0d0d0;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s, background 0.15s;
+      background: #fafafa;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--rosa2);
+      box-shadow: 0 0 0 2px rgba(94,53,177,0.18);
+      background: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .field-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      align-items: center;
+      gap: 6px;
+      background: #f1f1f1;
+      margin: 2px;
+    }
+
+    .chip input {
+      margin: 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--rosa1);
+      color: white;
+      box-shadow: 0 4px 10px rgba(94,53,177,0.30);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--rosa2);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(94,53,177,0.45);
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: var(--rosa2);
+      border: 1px solid var(--rosa3);
+      box-shadow: none;
+    }
+
+    .btn.secondary:hover {
+      background: var(--rosa-claro);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    }
+
+    .btn.sm {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      box-shadow: none;
+    }
+
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill.habitual {
+      background: var(--risk-habitual);
+      color: #1b5e20;
+    }
+
+    .pill.inter {
+      background: var(--risk-inter);
+      color: #8d6e00;
+    }
+
+    .pill.alto {
+      background: var(--risk-alto);
+      color: #b71c1c;
+    }
+
+    .pill.small {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+    }
+
+    .age-box {
+      font-size: 0.8rem;
+      background: #f5f5ff;
+      padding: 6px 8px;
+      border-radius: 10px;
+      margin-top: 4px;
+      line-height: 1.3;
+      border: 1px dashed #c5cae9;
+    }
+
+    .age-box strong {
+      font-size: 0.78rem;
+    }
+
+    .alert-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+    }
+
+    .alert-list li {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .alert-icon {
+      font-size: 0.9rem;
+    }
+
+    .child-list {
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .child-card {
+      border-radius: 12px;
+      padding: 10px 9px;
+      border: 1px solid #e0e0e0;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background 0.12s, border 0.12s, transform 0.08s, box-shadow 0.12s;
+      background: #fafafa;
+    }
+    .child-card.risco-habitual {
+      border-left: 4px solid #2e7d32;
+      background: #f1f8e9;
+    }
+    .child-card.risco-intermediario {
+      border-left: 4px solid #f9a825;
+      background: #fffde7;
+    }
+    .child-card.risco-alto {
+      border-left: 4px solid #c62828;
+      background: #ffebee;
+    }
+
+    .child-card:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .child-card.active {
+      border-color: var(--rosa2);
+      box-shadow: 0 0 0 1px rgba(94,53,177,0.35);
+      background: #ffffff;
+    }
+
+    .child-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .child-name {
+      font-weight: 600;
+    }
+
+    .child-meta {
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    .small-text {
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    .divider {
+      height: 1px;
+      background: #eee;
+      margin: 8px 0;
+    }
+
+    .section-inline-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .info-text {
+      font-size: 0.75rem;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    .badge-alert {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #fff3cd;
+      color: #8a6d3b;
+    }
+
+    .badge-ok {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .muted {
+      opacity: 0.7;
+    }
+
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+
+    /* Modal histórico */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background: #fff;
+      max-width: 960px;
+      width: 96%;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      padding: 16px;
+      overflow: auto;
+    }
+
+    .modal h3 {
+      margin-top: 0;
+    }
+
+    .hist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      margin-top: 8px;
+    }
+
+    .hist-table th,
+    .hist-table td {
+      border-bottom: 1px solid #eee;
+      padding: 3px 4px;
+      text-align: left;
+    }
+
+    .hist-table th {
+      background: #f3e5f5;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    /* Curvas visuais */
+    .curve-container {
+      margin-top: 10px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 8px;
+      background: #fafafa;
+    }
+
+    .curve-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .curve-plot {
+      position: relative;
+      height: 120px;
+      border-radius: 6px;
+      background: linear-gradient(to top, #fce4ec 0%, #fff 50%, #e3f2fd 100%);
+      overflow: hidden;
+    }
+
+    .curve-plot::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3%;
+      height: 1px;
+      background: rgba(0,0,0,0.15);
+    }
+
+    .curve-point {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rosa2);
+      transform: translate(-50%, 50%);
+      box-shadow: 0 0 0 2px rgba(94,53,177,0.3);
+    }
+
+    .curve-point:hover {
+      box-shadow: 0 0 0 3px rgba(94,53,177,0.5);
+    }
+
+    .curve-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      margin-top: 4px;
+      gap: 4px;
+    }
+
+    .curve-label {
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      header, .no-print, .modal-overlay {
+        display: none !important;
+      }
+      main {
+        display: block;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+        padding: 0;
+      }
+      #printView {
+        display: block;
+      }
+      #appView {
+        display: none;
+      }
+    }
+  
+    /* ===== Tela de Login Firebase ===== */
+    #login-container {
+      max-width: 380px;
+      margin: 40px auto;
+      padding: 24px 20px 28px;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      border: 1px solid #e0e0f5;
+    }
+    #login-container h2 {
+      margin-top: 0;
+      margin-bottom: 4px;
+      text-align: center;
+      color: var(--rosa2);
+      font-size: 1.3rem;
+    }
+    #login-container p.subtitle {
+      margin: 0 0 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    #login-container label {
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 2px;
+      color: #555;
+    }
+    #login-container input[type="email"],
+    #login-container input[type="password"] {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s, background 0.15s;
+      background: #fafafa;
+    }
+    #login-container input[type="email"]:focus,
+    #login-container input[type="password"]:focus {
+      border-color: var(--rosa2);
+      box-shadow: 0 0 0 2px rgba(126,87,194,0.18);
+      background: white;
+    }
+    #login-submit {
+      width: 100%;
+      padding: 11px;
+      margin-top: 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--rosa2), var(--rosa1));
+      color: white;
+      box-shadow: 0 4px 12px rgba(76,37,179,0.45);
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+    }
+    #login-submit:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 6px 16px rgba(76,37,179,0.55);
+    }
+    #login-submit:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(76,37,179,0.4);
+    }
+    #login-error {
+      color: #d32f2f;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .app-auth-hidden {
+      display: none !important;
+    }
+</style>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { 
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAg0HPhWoqbEhjybTYDfBg1AQbCbbIquaE",
+      authDomain: "gerenciador-draschwartz.firebaseapp.com",
+      projectId: "gerenciador-draschwartz",
+      storageBucket: "gerenciador-draschwartz.firebasestorage.app",
+      messagingSenderId: "283430261434",
+      appId: "1:283430261434:web:4c2681d93f99c3c1382883",
+      measurementId: "G-R7TE29MLKB"
+    };
+
+    const appFirebase = initializeApp(firebaseConfig);
+    const auth = getAuth(appFirebase);
+
+    window._auth = auth;
+    window._authFns = { onAuthStateChanged, signInWithEmailAndPassword, signOut };
+  </script>
+
+</head>
+<body>
+
+<div id="login-container" class="no-print">
+  <h2>Login – Puericultura</h2>
+  <p class="subtitle">Acesse com o e-mail cadastrado pela Dra. Schwartz</p>
+
+  <form id="login-form">
+    <label for="login-email">E-mail</label>
+    <input type="email" id="login-email" autocomplete="email" required>
+
+    <label for="login-password">Senha</label>
+    <input type="password" id="login-password" autocomplete="current-password" required>
+
+    <button id="login-submit" type="submit">Entrar</button>
+  </form>
+
+  <p id="login-error" style="display:none;"></p>
+</div>
+
+
+<header class="no-print app-auth-hidden">
+  <div>
+    <h1>👶 PUERICULTURA DRA SCHWARTZ 👶</h1>
+    <small>Seguimento de 0 a 2 anos · Linha de Cuidado da Criança – PR</small>
+  </div>
+  <div class="tag-ubs">
+    🩺 Uso interno UBS · Criança & Família
+  </div>
+  <button id="logout-btn" class="btn sm secondary no-print" style="margin-left:auto;">Sair</button>
+</header>
+
+<div id="appView" class="app-auth-hidden">
+  <main>
+    <!-- FORMULÁRIO PRINCIPAL -->
+    <section class="card">
+      <h2>
+        Dados da criança & consulta 👶
+        <button type="button" class="btn sm secondary no-print" id="btnNovaCrianca">Nova criança</button>
+      </h2>
+      <p class="subtitle">
+        Preencha os dados principais da criança e da consulta atual. As informações ficam salvas neste computador (localStorage).
+      </p>
+
+      <input type="hidden" id="childId">
+
+      <h3>Identificação</h3>
+      <div class="grid-2">
+        <div>
+          <label for="nome">Nome da criança</label>
+          <input type="text" id="nome" autocomplete="off">
+        </div>
+        <div>
+          <label for="nomeMae">Nome da mãe / cuidador principal</label>
+          <input type="text" id="nomeMae" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid-2 mt-8">
+        <div>
+          <label for="acsResponsavel">ACS responsável</label>
+          <input type="text" id="acsResponsavel" autocomplete="off" placeholder="Nome do(a) agente comunitário(a) de saúde">
+        </div>
+        <div>
+          <label for="numeroProntuario">Número do prontuário</label>
+          <input type="text" id="numeroProntuario" autocomplete="off" placeholder="Ex: 123456">
+        </div>
+      </div>
+
+      <div class="grid-3 mt-8">
+        <div>
+          <label for="dataNasc">Data de nascimento</label>
+          <input type="date" id="dataNasc">
+        </div>
+        <div>
+          <label for="igSemanas">IG ao nascer (semanas)</label>
+          <input type="number" id="igSemanas" min="20" max="42" step="1" placeholder="ex: 32">
+        </div>
+        <div>
+          <label>Prematuro?</label>
+          <select id="prematuro">
+            <option value="nao">Não</option>
+            <option value="sim">Sim (&lt;37 sem)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-8">
+        <div>
+          <label for="pesoNascimento">Peso ao nascer (g)</label>
+          <input type="number" id="pesoNascimento" min="300" max="7000" step="1" placeholder="Ex: 3250">
+        </div>
+        <div>
+          <label for="apgar5">APGAR no 5º minuto</label>
+          <input type="number" id="apgar5" min="0" max="10" step="1" placeholder="0 a 10">
+        </div>
+      </div>
+
+      <div class="age-box mt-8" id="idadeBox">
+        <strong>Idade na data da consulta:</strong>
+        <div>Cronológica: —</div>
+        <div>Idade corrigida (se prematuro): —</div>
+      </div>
+
+      <h3>Condições maternas & contexto familiar</h3>
+      <div class="grid-2">
+        <div>
+          <label>Marcadores de vulnerabilidade materna/familiar</label>
+          <div class="field-inline" id="condMaternasGroup">
+            <label class="chip"><input type="checkbox" data-cond-mat="HAS"> HAS</label>
+            <label class="chip"><input type="checkbox" data-cond-mat="DM"> DM</label>
+            <label class="chip"><input type="checkbox" data-cond-mat="Depressão/TPM"> Depressão / TP grave</label>
+            <label class="chip"><input type="checkbox" data-cond-mat="Uso de álcool/drogas"> Álcool/drogas</label>
+            <label class="chip"><input type="checkbox" data-cond-mat="Violência doméstica"> Violência</label>
+            <label class="chip"><input type="checkbox" data-cond-mat="Mãe adolescente"> Mãe adolescente</label>
+            <label class="chip"><input type="checkbox" data-cond-mat="Baixa escolaridade"> Baixa escolaridade</label>
+            <label class="chip"><input type="checkbox" data-cond-mat="Pouco suporte familiar"> Pouco suporte familiar</label>
+          </div>
+          <label for="doencasMaternas" class="mt-8">Outras doenças maternas relevantes</label>
+          <textarea id="doencasMaternas" placeholder="Ex: cardiopatia, doença autoimune, outras..."></textarea>
+        </div>
+        <div>
+          <label>Exposição / doença infectocontagiosa</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" id="exposicaoSifilis"> Sífilis materna / congênita</label>
+            <label class="chip"><input type="checkbox" id="exposicaoHiv"> HIV</label>
+            <label class="chip"><input type="checkbox" id="exposicaoHep"> Hepatites</label>
+            <label class="chip"><input type="checkbox" id="exposicaoOutras"> Outras (STORCH etc.)</label>
+          </div>
+          <label for="infectoObs" class="mt-8">Plano de seguimento / exames de controle</label>
+          <textarea id="infectoObs" placeholder="Ex: esquema de VDRL, sorologias seriadas, avaliações especializadas..."></textarea>
+        </div>
+      </div>
+
+      <h3>Triagens neonatais</h3>
+      <div class="grid-2">
+        <div>
+          <label for="triagemPezinhoHospital">Teste do pezinho - hospital</label>
+          <select id="triagemPezinhoHospital">
+            <option value="">Não informado</option>
+            <option value="normal">Realizado - normal</option>
+            <option value="alterado">Realizado - alterado</option>
+            <option value="nao">Não realizado</option>
+          </select>
+          <input type="text" id="triagemPezinhoHospitalObs" class="mt-8" placeholder="Anotação/resultado do hospital">
+        </div>
+        <div>
+          <label for="triagemPezinhoUbs">Teste do pezinho - UBS</label>
+          <select id="triagemPezinhoUbs">
+            <option value="">Não informado</option>
+            <option value="normal">Realizado - normal</option>
+            <option value="alterado">Realizado - alterado</option>
+            <option value="nao">Não realizado</option>
+          </select>
+          <input type="text" id="triagemPezinhoUbsObs" class="mt-8" placeholder="Anotação/resultado da UBS">
+        </div>
+      </div>
+      <div class="grid-2 mt-8">
+        <div>
+          <label for="triagemOlhinho">Teste do olhinho</label>
+          <select id="triagemOlhinho">
+            <option value="">Não informado</option>
+            <option value="normal">Realizado - normal</option>
+            <option value="alterado">Realizado - alterado</option>
+            <option value="nao">Não realizado</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3 mt-8">
+        <div>
+          <label for="triagemOrelhinha">Teste da orelhinha</label>
+          <select id="triagemOrelhinha">
+            <option value="">Não informado</option>
+            <option value="normal">Realizado - normal</option>
+            <option value="alterado">Realizado - alterado</option>
+            <option value="nao">Não realizado</option>
+          </select>
+        </div>
+        <div>
+          <label for="triagemCoracao">Teste do coraçãozinho</label>
+          <select id="triagemCoracao">
+            <option value="">Não informado</option>
+            <option value="normal">Realizado - normal</option>
+            <option value="alterado">Realizado - alterado</option>
+            <option value="nao">Não realizado</option>
+          </select>
+        </div>
+        <div>
+          <label for="triagemLinguinha">Teste da linguinha</label>
+          <select id="triagemLinguinha">
+            <option value="">Não informado</option>
+            <option value="normal">Realizado - normal</option>
+            <option value="alterado">Realizado - alterado</option>
+            <option value="nao">Não realizado</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>Estratificação de risco global</h3>
+      <div class="field-inline">
+        <label for="riscoGlobal">Risco atual</label>
+        <select id="riscoGlobal" disabled>
+          <option value="habitual">Habitual</option>
+          <option value="intermediario">Intermediário</option>
+          <option value="alto">Alto risco</option>
+        </select>
+        <span class="small-text">Calculado automaticamente conforme protocolo CIB/PR de 28/04/2021.</span>
+      </div>
+      <div id="riscoAutomaticoMotivos" class="info-text mt-8">Risco habitual até o momento. Preencha os critérios abaixo para completar a avaliação.</div>
+
+      <h3>Critérios clínicos e sociofamiliares para classificação automática</h3>
+      <p class="small-text">Marque todos os critérios presentes. Um único critério define o estrato, prevalecendo o risco maior.</p>
+      <div class="grid-2">
+        <div>
+          <label>Critérios de risco intermediário</label>
+          <div class="field-inline" id="criteriosIntermediarios">
+            <label class="chip"><input type="checkbox" data-risco-inter="Mãe negra"> Mãe negra</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Menos de 4 consultas de pré-natal"> Pré-natal &lt; 4 consultas</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Idade materna menor que 15 ou maior que 40 anos"> Mãe &lt;15 ou &gt;40 anos</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Mãe com menos de 20 anos e mais de 3 partos"> Mãe &lt;20 anos e &gt;3 partos</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Analfabetismo ou menos de 3 anos de estudo"> Escolaridade &lt;3 anos</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Situação de rua, indígena, quilombola ou migrante"> Vulnerabilidade social/étnica</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Exantema durante a gestação"> Exantema na gestação</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Gravidez indesejada ou decorrente de violência sexual"> Gravidez indesejada/violência sexual</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Óbito em gestação anterior ou irmão menor de 5 anos por causa evitável"> Óbito gestacional/infantil anterior</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Mãe morreu no parto"> Óbito materno no parto</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Histórico de violência interpessoal materna ou familiar"> Histórico de violência interpessoal</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Mãe sem suporte familiar ou ausente"> Mãe sem suporte/ausente</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Família sem renda, saneamento básico ou água potável"> Sem renda/saneamento/água</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Depressão pós-parto ou baby blues"> Depressão pós-parto/baby blues</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Pai ou mãe com transtorno mental severo, deficiência física ou doença neurológica"> Transtorno grave/deficiência dos pais</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Dependência de álcool ou outras drogas pelos pais"> Álcool/drogas nos pais</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Cuidador não habilitado para o cuidado"> Cuidador não habilitado</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Anomalia congênita menor"> Anomalia congênita menor</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Internação ou intercorrência na maternidade ou unidade neonatal"> Intercorrência/internação neonatal</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Desmame antes do 6º mês"> Desmame precoce</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Desnutrição, curva estacionária ou em declínio, carência nutricional ou sobrepeso"> Alteração nutricional moderada</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Cárie dentária"> Cárie</label>
+            <label class="chip"><input type="checkbox" data-risco-inter="Três ou mais atendimentos em pronto-socorro em 3 meses"> ≥3 idas ao PS/3 meses</label>
+          </div>
+        </div>
+        <div>
+          <label>Critérios de alto risco</label>
+          <div class="field-inline" id="criteriosAltoRisco">
+            <label class="chip"><input type="checkbox" data-risco-alto="Asfixia perinatal"> Asfixia perinatal</label>
+            <label class="chip"><input type="checkbox" data-risco-alto="Hiperbilirrubinemia com exsanguineotransfusão"> Exsanguineotransfusão</label>
+            <label class="chip"><input type="checkbox" data-risco-alto="Infecção crônica STORCH, HIV ou Zika confirmada ou em investigação"> STORCH/HIV/Zika</label>
+            <label class="chip"><input type="checkbox" data-risco-alto="Doença genética, cromossomopatia ou doença metabólica com repercussão clínica"> Doença genética/metabólica</label>
+            <label class="chip"><input type="checkbox" data-risco-alto="Malformação congênita grave com repercussão clínica"> Malformação grave</label>
+            <label class="chip"><input type="checkbox" data-risco-alto="Desenvolvimento psicomotor insatisfatório para a faixa etária"> Desenvolvimento insatisfatório</label>
+            <label class="chip"><input type="checkbox" data-risco-alto="Sinais de violência ou maus-tratos"> Violência/maus-tratos</label>
+            <label class="chip"><input type="checkbox" data-risco-alto="Desnutrição grave ou obesidade"> Desnutrição grave/obesidade</label>
+            <label class="chip"><input type="checkbox" data-risco-alto="Duas ou mais internações com repercussão clínica"> ≥2 internações</label>
+          </div>
+        </div>
+      </div>
+
+      <h3>Seguimento diferenciado / exames de controle</h3>
+      <div class="field-inline">
+        <label class="chip">
+          <input type="checkbox" id="flagAcomp">
+          Necessita acompanhamento diferenciado / exames seriados
+        </label>
+      </div>
+      <div class="mt-8">
+        <label for="flagAcompObs">Descrição do plano (exames, retornos, especialistas)</label>
+        <textarea id="flagAcompObs" placeholder="Ex: controle VDRL trimestral, retorno mensal, neuropediatria, fisioterapia..."></textarea>
+      </div>
+
+      <h3>Consulta atual – dados antropométricos</h3>
+      <div class="grid-3">
+        <div>
+          <label for="dataConsulta">Data da consulta</label>
+          <input type="date" id="dataConsulta">
+        </div>
+        <div>
+          <label for="peso">Peso (kg)</label>
+          <input type="number" id="peso" min="0" step="0.01" placeholder="ex: 4.350">
+        </div>
+        <div>
+          <label for="altura">Comprimento/altura (cm)</label>
+          <input type="number" id="altura" min="20" step="0.1" placeholder="ex: 54.0">
+        </div>
+      </div>
+
+      <div class="grid-3 mt-8">
+        <div>
+          <label for="pc">Perímetro cefálico (cm)</label>
+          <input type="number" id="pc" min="20" step="0.1">
+        </div>
+        <div>
+          <label for="imc">IMC (kg/m²) – calculado</label>
+          <input type="number" id="imc" readonly>
+        </div>
+        <div>
+          <label for="obsAntropo">Observação antropométrica</label>
+          <input type="text" id="obsAntropo" placeholder="Ex: ganho ponderal adequado, queda de percentil...">
+        </div>
+      </div>
+
+      <div class="grid-3 mt-8">
+        <div>
+          <label for="pPeso">Percentil Peso/Idade (P)</label>
+          <input type="number" id="pPeso" min="0" max="100" step="0.1" placeholder="ex: 25">
+        </div>
+        <div>
+          <label for="pAltura">Percentil Altura/Idade (P)</label>
+          <input type="number" id="pAltura" min="0" max="100" step="0.1">
+        </div>
+        <div>
+          <label for="pPc">Percentil PC/Idade (P)</label>
+          <input type="number" id="pPc" min="0" max="100" step="0.1">
+        </div>
+      </div>
+
+      <div class="grid-2 mt-8">
+        <div>
+          <label for="pImc">Percentil IMC/Idade (P) (a partir de 2 anos)</label>
+          <input type="number" id="pImc" min="0" max="100" step="0.1">
+        </div>
+        <div>
+          <label>Estratificação antropométrica automática</label>
+          <div id="riscoAntropoPill" class="pill small">Preencha os percentis para classificar.</div>
+        </div>
+      </div>
+
+      <h3>Vacinas</h3>
+      <p class="small-text">
+        Marque as doses já realizadas. O sistema alerta automaticamente as que estão atrasadas para a idade.
+      </p>
+      <div class="grid-3">
+        <div>
+          <label>Dose ao nascer</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="bcg"> BCG</label>
+            <label class="chip"><input type="checkbox" data-vacina="hepB0"> Hep B (RN)</label>
+          </div>
+        </div>
+        <div>
+          <label>2 meses</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="penta1"> Penta 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="vip1"> VIP 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="pneumo1"> Pneumo 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="rota1"> Rota 1</label>
+          </div>
+        </div>
+        <div>
+          <label>4 meses</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="penta2"> Penta 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="vip2"> VIP 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="pneumo2"> Pneumo 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="rota2"> Rota 2</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-8">
+        <div>
+          <label>3 meses</label>
+          <div class="field-inline"><label class="chip"><input type="checkbox" data-vacina="mening1"> Meningocócica C 1</label></div>
+        </div>
+        <div>
+          <label>5 meses</label>
+          <div class="field-inline"><label class="chip"><input type="checkbox" data-vacina="mening2"> Meningocócica C 2</label></div>
+        </div>
+        <div></div>
+      </div>
+
+      <div class="grid-3 mt-8">
+        <div>
+          <label>6 meses</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="penta3"> Penta 3</label>
+            <label class="chip"><input type="checkbox" data-vacina="vip3"> VIP 3</label>
+            <label class="chip"><input type="checkbox" data-vacina="pneumo3"> Pneumo 3</label>
+            <label class="chip"><input type="checkbox" data-vacina="influenza1"> Influenza 1ª dose</label>
+          </div>
+        </div>
+        <div>
+          <label>9–12 meses</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="fa"> Febre amarela</label>
+            <label class="chip"><input type="checkbox" data-vacina="triplice1"> Tríplice viral 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="pneumoRef"> Pneumo reforço</label>
+            <label class="chip"><input type="checkbox" data-vacina="meningRef"> Meningocócica ACWY reforço</label>
+            <label class="chip"><input type="checkbox" data-vacina="hepA"> Hep A</label>
+          </div>
+        </div>
+        <div>
+          <label>15–18 meses</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="dtpR1"> DTP ref 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="vopR1"> VOP ref 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="triplice2"> Tríplice viral 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="dtpR2"> DTP ref 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="vopR2"> VOP ref 2</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-8">
+        <div>
+          <label>7 meses</label>
+          <div class="field-inline"><label class="chip"><input type="checkbox" data-vacina="influenza2"> Influenza 2ª dose</label></div>
+        </div>
+        <div></div><div></div>
+      </div>
+
+      <div class="info-text">
+        <span id="statusVacinas" class="badge-ok">Vacinas: informe data de nascimento para cálculo da idade.</span>
+      </div>
+
+      <h3>Desenvolvimento & orientações</h3>
+      <div class="grid-2">
+        <div>
+          <label for="desenvolvimento">Principais marcos observados</label>
+          <textarea id="desenvolvimento" placeholder="Ex: sustenta bem a cabeça, rola, senta com apoio, balbucia, contato visual adequado..."></textarea>
+        </div>
+        <div>
+          <label for="orientacoes">Orientações na consulta</label>
+          <textarea id="orientacoes" placeholder="Alimentação, estímulos, segurança, retorno programado, encaminhamentos..."></textarea>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-8">
+        <div>
+          <label for="dataRetorno">Data do retorno</label>
+          <input type="date" id="dataRetorno">
+          <p class="small-text">Se ficar vazia, será calculada pela sugestão de retorno.</p>
+        </div>
+      </div>
+
+      <h3>Plano de seguimento / retorno</h3>
+      <div class="grid-2">
+        <div>
+          <label for="planoRetornoSug">Sugestão de retorno</label>
+          <select id="planoRetornoSug">
+            <option value="">Não definido</option>
+            <option value="15d">Retorno em 15 dias</option>
+            <option value="1m">Retorno em 1 mês</option>
+            <option value="2m">Retorno em 2 meses</option>
+            <option value="3m">Retorno em 3 meses</option>
+          </select>
+          <p class="small-text">
+            O sistema sugere automaticamente conforme o risco (pode ajustar manualmente).
+          </p>
+        </div>
+        <div>
+          <label for="planoRetornoLivre">Detalhe do seguimento</label>
+          <textarea id="planoRetornoLivre" placeholder="Ex: retorno médico + enfermagem, visita domiciliar, matriciamento, etc."></textarea>
+        </div>
+      </div>
+
+      <div class="section-inline-actions mt-12 no-print">
+        <button type="button" class="btn secondary" id="btnLimparConsulta">Limpar dados da consulta</button>
+        <button type="button" class="btn" id="btnSalvar">
+          💾 Salvar criança & registrar consulta
+        </button>
+      </div>
+    </section>
+
+    <!-- REGISTROS / LISTA DE CRIANÇAS -->
+    <section class="card">
+      <h2>
+        Crianças acompanhadas 👶
+        <div class="no-print" style="display:flex; gap:4px; flex-wrap:wrap;">
+          <button type="button" class="btn sm secondary" id="btnExportar">⬇️ Exportar backup</button>
+          <button type="button" class="btn sm secondary" id="btnImportar">⬆️ Importar backup</button>
+          <button type="button" class="btn sm secondary" id="btnImprimirPdf">📄 PDF geral</button>
+        </div>
+      </h2>
+
+      <div id="relatorioRiscos" class="grid-3 mt-8"></div>
+
+      <input type="file" id="inputImportar" accept="application/json" style="display:none;">
+
+      <div class="divider"></div>
+
+      <div class="child-list" id="listaCriancas">
+        <!-- cartões via JS -->
+      </div>
+
+      <div class="divider mt-8"></div>
+
+      <!-- BUSCA NO FINAL DA PÁGINA -->
+      <div class="grid-2 mt-8 no-print">
+        <div>
+          <label for="filtroNome">Buscar criança pelo nome (filtro geral)</label>
+          <input type="text" id="filtroNome" placeholder="Digite parte do nome e a lista acima é filtrada...">
+        </div>
+        <div>
+          <label for="filtroRisco">Filtrar por estratificação</label>
+          <select id="filtroRisco">
+            <option value="todos">Todos</option>
+            <option value="habitual">Habitual</option>
+            <option value="intermediario">Intermediário</option>
+            <option value="alto">Alto risco</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="small-text mt-8">
+        Toque em um cartão da lista acima para carregar a criança e lançar nova consulta.  
+        Use o botão 📚 para ver o histórico completo com as curvas de desenvolvimento.
+      </p>
+    </section>
+  </main>
+</div>
+
+<!-- VISUALIZAÇÃO PARA RESUMO / PDF -->
+<div id="printView" style="display:none; padding:16px;">
+  <div class="no-print" style="margin-bottom:8px; display:flex; gap:8px; flex-wrap:wrap;">
+    <button type="button" class="btn sm secondary" onclick="voltarAoApp()">⬅️ Voltar</button>
+    <button type="button" class="btn sm" onclick="imprimirAgora()">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+
+  <h2>Dra. Schwartz Puericultura</h2>
+  <h3 style="margin:4px 0 8px;">Relatório geral de puericultura – 0 a 2 anos 👶</h3>
+  <p style="font-size:0.8rem; color:#555; max-width:800px;">
+    Lista de crianças acompanhadas, com estratificação de risco, idade, triagens neonatais,
+    situação vacinal, vulnerabilidades e resumo da última consulta.
+  </p>
+  <div id="printResumoRiscos" style="font-size:0.82rem; margin:10px 0 14px;"></div>
+  <table id="printTable" style="width:100%; border-collapse: collapse; font-size:0.75rem;">
+    <thead>
+      <tr>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:4px;">Nome</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:4px;">Nascimento / Idade</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:4px;">Risco</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:4px;">Vacinas</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:4px;">Triagens / Maternas / Infecto</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:4px;">Última consulta / seguimento</th>
+      </tr>
+    </thead>
+    <tbody id="printTableBody">
+    </tbody>
+  </table>
+  <footer style="margin-top:18px; padding-top:8px; border-top:1px solid #ccc; text-align:center; font-size:0.78rem; color:#555;">
+    Dra. Schwartz Puericultura
+  </footer>
+</div>
+
+<!-- MODAL HISTÓRICO COMPLETO -->
+<div id="historicoModal" class="modal-overlay no-print">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+      <h3 id="historicoTitulo" style="margin:0; font-size:1rem;"></h3>
+      <button type="button" class="btn sm secondary" onclick="fecharHistorico()">Fechar</button>
+    </div>
+    <div id="historicoBody" style="font-size:0.8rem;"></div>
+  </div>
+</div>
+
+<script>
+  // ------- UTILITÁRIOS DE DATA & IDADE -------
+
+  function parseDate(value) {
+    if (!value) return null;
+    const [y,m,d] = value.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function formatDate(date) {
+    if (!date) return '';
+    return date.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+  }
+
+  function diffInDays(a, b) {
+    const ms = b - a;
+    return Math.floor(ms / (1000 * 60 * 60 * 24));
+  }
+
+  function agesAt(dateRef, dataNasc, igSemanas) {
+    const nasc = parseDate(dataNasc);
+    if (!nasc || !dateRef) {
+      return {
+        descCrono: '—',
+        descCorrigida: '—',
+        mesesCrono: null,
+        mesesCorrigidos: null
+      };
+    }
+
+    const daysTotal = diffInDays(nasc, dateRef);
+    const mesesCrono = Math.max(0, Math.floor(daysTotal / 30.4375));
+
+    let descCrono;
+    if (mesesCrono < 12) {
+      descCrono = `${mesesCrono} m`;
+    } else {
+      const anos = Math.floor(mesesCrono / 12);
+      const meses = mesesCrono % 12;
+      descCrono = `${anos} a ${meses} m`;
+    }
+
+    let mesesCorrigidos = null;
+    let descCorrigida = 'Não aplicável';
+
+    if (igSemanas && igSemanas < 37) {
+      const premSem = 40 - igSemanas;
+      const daysPrem = premSem * 7;
+      const daysCorr = Math.max(0, daysTotal - daysPrem);
+      mesesCorrigidos = Math.floor(daysCorr / 30.4375);
+
+      if (mesesCorrigidos < 12) {
+        descCorrigida = `${mesesCorrigidos} m (corrigida)`;
+      } else {
+        const anos = Math.floor(mesesCorrigidos / 12);
+        const meses = mesesCorrigidos % 12;
+        descCorrigida = `${anos} a ${meses} m (corrigida)`;
+      }
+    }
+
+    return { descCrono, descCorrigida, mesesCrono, mesesCorrigidos };
+  }
+
+  // ------- VACINAS -------
+
+  const VACINA_SCHEDULE = [
+    { key: 'bcg', label: 'BCG', idadeMinMeses: 0 },
+    { key: 'hepB0', label: 'Hep B RN', idadeMinMeses: 0 },
+
+    { key: 'penta1', label: 'Penta 1', idadeMinMeses: 2 },
+    { key: 'vip1', label: 'VIP 1', idadeMinMeses: 2 },
+    { key: 'pneumo1', label: 'Pneumo 1', idadeMinMeses: 2 },
+    { key: 'rota1', label: 'Rota 1', idadeMinMeses: 2 },
+    { key: 'mening1', label: 'Meningocócica C 1', idadeMinMeses: 3 },
+
+    { key: 'penta2', label: 'Penta 2', idadeMinMeses: 4 },
+    { key: 'vip2', label: 'VIP 2', idadeMinMeses: 4 },
+    { key: 'pneumo2', label: 'Pneumo 2', idadeMinMeses: 4 },
+    { key: 'rota2', label: 'Rota 2', idadeMinMeses: 4 },
+    { key: 'mening2', label: 'Meningocócica C 2', idadeMinMeses: 5 },
+
+    { key: 'penta3', label: 'Penta 3', idadeMinMeses: 6 },
+    { key: 'vip3', label: 'VIP 3', idadeMinMeses: 6 },
+    { key: 'pneumo3', label: 'Pneumo 3', idadeMinMeses: 6 },
+    { key: 'influenza1', label: 'Influenza 1ª dose', idadeMinMeses: 6 },
+
+    { key: 'influenza2', label: 'Influenza 2ª dose', idadeMinMeses: 7 },
+
+    { key: 'fa', label: 'FA 9m+', idadeMinMeses: 9 },
+
+    { key: 'triplice1', label: 'Tríplice 1', idadeMinMeses: 12 },
+    { key: 'pneumoRef', label: 'Pneumo ref', idadeMinMeses: 12 },
+    { key: 'meningRef', label: 'Meningocócica ACWY reforço', idadeMinMeses: 12 },
+    { key: 'hepA', label: 'Hep A', idadeMinMeses: 12 },
+
+    { key: 'triplice2', label: 'Tríplice 2', idadeMinMeses: 15 },
+    { key: 'dtpR1', label: 'DTP ref 1', idadeMinMeses: 15 },
+    { key: 'vopR1', label: 'VOP ref 1', idadeMinMeses: 15 },
+
+    { key: 'dtpR2', label: 'DTP ref 2', idadeMinMeses: 18 },
+    { key: 'vopR2', label: 'VOP ref 2', idadeMinMeses: 18 }
+  ];
+
+  function vacinasPendentes(child, idadeMeses) {
+    if (idadeMeses === null) return [];
+    const pendentes = [];
+    const vac = child.vacinas || {};
+    VACINA_SCHEDULE.forEach(v => {
+      if (idadeMeses >= v.idadeMinMeses && !vac[v.key]) {
+        pendentes.push(v.label);
+      }
+    });
+    return pendentes;
+  }
+
+  // ------- ESTRATIFICAÇÃO ANTROPOMÉTRICA -------
+
+  function classificaPercentil(p) {
+    if (p === null || isNaN(p)) return null;
+    if (p < 3 || p > 97) return 'alto';
+    if ((p >= 3 && p < 10) || (p <=97 && p > 90)) return 'intermediario';
+    return 'habitual';
+  }
+
+  function combinarRiscos(riscos) {
+    if (riscos.includes('alto')) return 'alto';
+    if (riscos.includes('intermediario')) return 'intermediario';
+    if (riscos.includes('habitual')) return 'habitual';
+    return null;
+  }
+
+  function calculaRiscoAntropo(pPeso, pAltura, pPc, pImc) {
+    const riscos = [];
+    [pPeso, pAltura, pPc, pImc].forEach(p => {
+      const r = classificaPercentil(p);
+      if (r) riscos.push(r);
+    });
+    return combinarRiscos(riscos);
+  }
+
+  function atualizarPillAntropo() {
+    const pPeso = parseFloat((document.getElementById('pPeso').value || '').replace(',', '.')) || null;
+    const pAltura = parseFloat((document.getElementById('pAltura').value || '').replace(',', '.')) || null;
+    const pPc = parseFloat((document.getElementById('pPc').value || '').replace(',', '.')) || null;
+    const pImc = parseFloat((document.getElementById('pImc').value || '').replace(',', '.')) || null;
+    const risco = calculaRiscoAntropo(pPeso, pAltura, pPc, pImc);
+    const el = document.getElementById('riscoAntropoPill');
+
+    el.className = 'pill small';
+    if (!risco) {
+      el.textContent = 'Preencha ao menos um percentil para classificar.';
+      return;
+    }
+    if (risco === 'habitual') {
+      el.classList.add('habitual');
+      el.textContent = 'Antropometria: dentro da faixa habitual';
+    } else if (risco === 'intermediario') {
+      el.classList.add('inter');
+      el.textContent = 'Antropometria: atenção / risco intermediário';
+    } else {
+      el.classList.add('alto');
+      el.textContent = 'Antropometria: alto risco (avaliar condutas)';
+    }
+  }
+
+  // ------- TRIAGENS NEONATAIS -------
+
+  function triagensResumo(triagens) {
+    if (!triagens) return [];
+    const labels = {
+      pezinho: 'pezinho (registro anterior)',
+      pezinhoHospital: 'pezinho - hospital',
+      pezinhoUbs: 'pezinho - UBS',
+      olhinho: 'olhinho',
+      orelhinha: 'orelhinha',
+      coracao: 'coraçãozinho',
+      linguinha: 'linguinha'
+    };
+    const msgs = [];
+    Object.keys(labels).forEach(key => {
+      const v = triagens[key];
+      if (v === 'nao') msgs.push(`não realizado: ${labels[key]}`);
+      if (v === 'alterado') msgs.push(`alterado: ${labels[key]}`);
+    });
+    return msgs;
+  }
+
+  function obterTriagensFormulario() {
+    return {
+      pezinhoHospital: document.getElementById('triagemPezinhoHospital').value,
+      pezinhoUbs: document.getElementById('triagemPezinhoUbs').value,
+      pezinhoHospitalObs: document.getElementById('triagemPezinhoHospitalObs').value.trim(),
+      pezinhoUbsObs: document.getElementById('triagemPezinhoUbsObs').value.trim(),
+      olhinho: document.getElementById('triagemOlhinho').value,
+      orelhinha: document.getElementById('triagemOrelhinha').value,
+      coracao: document.getElementById('triagemCoracao').value,
+      linguinha: document.getElementById('triagemLinguinha').value
+    };
+  }
+
+  function calcularRiscoAutomatico() {
+    const alto = [];
+    const intermediario = [];
+    const pesoNascimento = Number(document.getElementById('pesoNascimento').value) || null;
+    const ig = Number(document.getElementById('igSemanas').value) || null;
+    const apgarTexto = document.getElementById('apgar5').value;
+    const apgar = apgarTexto === '' ? null : Number(apgarTexto);
+
+    if (pesoNascimento !== null) {
+      if (pesoNascimento < 2000 || pesoNascimento >= 4000) alto.push(`Peso ao nascer ${pesoNascimento} g`);
+      else if (pesoNascimento < 2500) intermediario.push(`Peso ao nascer ${pesoNascimento} g`);
+    }
+    if (ig !== null) {
+      if (ig <= 34) alto.push(`Idade gestacional ${ig} semanas`);
+      else if (ig < 37) intermediario.push(`Idade gestacional ${ig} semanas`);
+    }
+    if (apgar !== null) {
+      if (apgar < 7) alto.push(`APGAR ${apgar} no 5º minuto`);
+      else if (apgar === 7) intermediario.push('APGAR 7 no 5º minuto - avaliação clínica necessária');
+    }
+
+    document.querySelectorAll('input[data-risco-alto]:checked').forEach(ch => alto.push(ch.dataset.riscoAlto));
+    document.querySelectorAll('input[data-risco-inter]:checked').forEach(ch => intermediario.push(ch.dataset.riscoInter));
+
+    const condMap = {
+      'Depressão/TPM': 'Depressão/transtorno psíquico materno',
+      'Uso de álcool/drogas': 'Uso de álcool/drogas pelos pais',
+      'Violência doméstica': 'Histórico de violência interpessoal',
+      'Mãe adolescente': 'Maternidade na adolescência',
+      'Baixa escolaridade': 'Baixa escolaridade materna',
+      'Pouco suporte familiar': 'Pouco suporte familiar'
+    };
+    document.querySelectorAll('#condMaternasGroup input[data-cond-mat]:checked').forEach(ch => {
+      if (condMap[ch.dataset.condMat]) intermediario.push(condMap[ch.dataset.condMat]);
+    });
+
+    const triagens = obterTriagensFormulario();
+    const triLabels = { pezinhoHospital:'Pezinho - hospital', pezinhoUbs:'Pezinho - UBS', olhinho:'Olhinho', orelhinha:'Orelhinha', coracao:'Coraçãozinho', linguinha:'Linguinha' };
+    Object.entries(triagens).forEach(([key, valor]) => {
+      if (key.endsWith('Obs')) return;
+      if (valor === 'alterado') alto.push(`Triagem alterada: ${triLabels[key]}`);
+      else if (valor === 'nao') intermediario.push(`Triagem não realizada: ${triLabels[key]}`);
+    });
+
+    const dataNasc = document.getElementById('dataNasc').value;
+    if (dataNasc) {
+      const idade = agesAt(new Date(), dataNasc, ig).mesesCrono;
+      const temExposicao = ['exposicaoSifilis','exposicaoHiv','exposicaoHep','exposicaoOutras'].some(id => document.getElementById(id).checked);
+      if (temExposicao) {
+        if (idade >= 1) alto.push('Infecção congênita/crônica STORCH, HIV, hepatite ou outra em acompanhamento/investigação');
+        else intermediario.push('Infecção intrauterina/exposição materna');
+      }
+      const vacinas = {};
+      document.querySelectorAll('input[data-vacina]').forEach(ch => vacinas[ch.dataset.vacina] = ch.checked);
+      const pendentes = vacinasPendentes({ vacinas }, idade);
+      if (pendentes.length) intermediario.push('Esquema vacinal atrasado: ' + pendentes.join(', '));
+    }
+
+    const p = ['pPeso','pAltura','pPc','pImc'].map(id => {
+      const v = document.getElementById(id).value;
+      return v === '' ? null : Number(String(v).replace(',', '.'));
+    });
+    const riscoAntropo = calculaRiscoAntropo(...p);
+    if (riscoAntropo === 'alto') alto.push('Alteração antropométrica de alto risco');
+    else if (riscoAntropo === 'intermediario') intermediario.push('Alteração antropométrica de risco intermediário');
+
+    const risco = alto.length ? 'alto' : (intermediario.length ? 'intermediario' : 'habitual');
+    document.getElementById('riscoGlobal').value = risco;
+    const motivos = alto.length ? alto : intermediario;
+    const el = document.getElementById('riscoAutomaticoMotivos');
+    el.innerHTML = risco === 'habitual'
+      ? '<strong>Risco habitual.</strong> Nenhum critério de maior risco foi identificado nos campos preenchidos.'
+      : `<strong>${risco === 'alto' ? 'Alto risco' : 'Risco intermediário'}:</strong> ${[...new Set(motivos)].join(' · ')}`;
+    el.style.background = risco === 'alto' ? 'var(--risk-alto)' : (risco === 'intermediario' ? 'var(--risk-inter)' : 'var(--risk-habitual)');
+    sugerirRetornoPorRisco();
+    return { risco, motivos: [...new Set(motivos)] };
+  }
+
+  // ------- ESTADO GLOBAL -------
+
+  const STORAGE_KEY = 'puericulturaChildren_v1';
+  let children = [];
+  let modoEdicaoCadastro = false;
+
+  function loadFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        children = JSON.parse(raw);
+      } else {
+        children = [];
+      }
+    } catch(e) {
+      children = [];
+    }
+  }
+
+  function saveToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(children));
+  }
+
+  // ------- EXPORTAR / IMPORTAR BACKUP -------
+
+  function exportarBackup() {
+    const dataStr = JSON.stringify(children, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    const hoje = new Date();
+    const stamp = hoje.toISOString().slice(0,10);
+    link.href = url;
+    link.download = `puericultura_backup_${stamp}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  function importarBackup(arquivo) {
+    if (!arquivo) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const dados = JSON.parse(e.target.result);
+        if (!Array.isArray(dados)) {
+          alert('Arquivo inválido: formato inesperado.');
+          return;
+        }
+        if (!confirm('Importar backup vai SUBSTITUIR todos os registros atuais deste computador. Deseja continuar?')) {
+          return;
+        }
+        children = dados;
+        saveToStorage();
+        renderChildrenList();
+        limparFormularioCrianca();
+        alert('Backup importado com sucesso.');
+      } catch (err) {
+        alert('Erro ao importar backup: ' + err.message);
+      }
+    };
+    reader.readAsText(arquivo, 'utf-8');
+  }
+
+  // ------- RENDERIZAÇÃO DA LISTA -------
+
+  function riscoLabel(risco) {
+    if (risco === 'alto') return '<span class="pill alto">Alto risco</span>';
+    if (risco === 'intermediario') return '<span class="pill inter">Intermediário</span>';
+    return '<span class="pill habitual">Habitual</span>';
+  }
+
+  function resumoRiscoAntropo(risco) {
+    if (!risco) return 'Sem estratificação antropométrica registrada.';
+    if (risco === 'alto') return 'Antropometria em alto risco.';
+    if (risco === 'intermediario') return 'Antropometria em risco intermediário.';
+    return 'Antropometria em faixa habitual.';
+  }
+
+  function renderChildrenList() {
+    const container = document.getElementById('listaCriancas');
+    container.innerHTML = '';
+
+    const filtroNome = document.getElementById('filtroNome').value.trim().toLowerCase();
+    const filtroRisco = document.getElementById('filtroRisco').value;
+    atualizarRelatorioRiscos();
+
+    if (!children.length) {
+      container.innerHTML = '<p class="small-text muted">Nenhuma criança cadastrada ainda.</p>';
+      return;
+    }
+
+    children
+      .sort((a,b) => (a.nome || '').localeCompare(b.nome || ''))
+      .forEach(child => {
+        if (filtroNome && !(child.nome || '').toLowerCase().includes(filtroNome)) return;
+        if (filtroRisco !== 'todos' && child.riscoGlobal !== filtroRisco) return;
+
+        const card = document.createElement('div');
+        let riscoClass = '';
+        if (child.riscoGlobal === 'alto') riscoClass = 'risco-alto';
+        else if (child.riscoGlobal === 'intermediario') riscoClass = 'risco-intermediario';
+        else riscoClass = 'risco-habitual';
+        card.className = 'child-card ' + riscoClass;
+        card.dataset.id = child.id;
+
+        const hoje = new Date();
+        const idadeInfo = agesAt(hoje, child.dataNasc, child.igSemanas ? Number(child.igSemanas) : null);
+        const idadeMeses = idadeInfo.mesesCrono;
+
+        const pendVac = vacinasPendentes(child, idadeMeses);
+        const temPendVac = pendVac.length > 0;
+
+        let ultimaConsulta = null;
+        let riscoAntropoUltimo = null;
+        let retornoTexto = '';
+        if (child.consultas && child.consultas.length) {
+          ultimaConsulta = child.consultas[child.consultas.length - 1];
+          riscoAntropoUltimo = ultimaConsulta.riscoAntropo;
+          if (ultimaConsulta.planoRetornoSug || ultimaConsulta.planoRetornoLivre) {
+            retornoTexto = ' Retorno: ' + (ultimaConsulta.planoRetornoSugDescr || '') +
+                           (ultimaConsulta.planoRetornoLivre ? ' · ' + ultimaConsulta.planoRetornoLivre : '');
+          }
+        }
+
+        const alertas = [];
+
+        if (temPendVac) {
+          alertas.push(`Vacinas pendentes: ${pendVac.slice(0,3).join(', ')}${pendVac.length>3?'…':''}`);
+        } else {
+          alertas.push('Vacinação em dia para a idade (considerando doses marcadas).');
+        }
+
+        const triMsgs = triagensResumo(child.triagens);
+        if (triMsgs.length) {
+          alertas.push('Triagens neonatais: ' + triMsgs.join('; '));
+        }
+
+        if (child.exposicaoSifilis) {
+          alertas.push('Seguir protocolo de sífilis congênita / exposição materna.');
+        }
+        if (child.exposicaoHiv) {
+          alertas.push('Seguir protocolo de exposição/infecção por HIV.');
+        }
+        if (child.exposicaoHep) {
+          alertas.push('Seguir protocolo de hepatites virais.');
+        }
+        if (child.exposicaoOutras) {
+          alertas.push('Seguir protocolo específico para outras infecções congênitas.');
+        }
+
+        if (child.flagAcomp) {
+          alertas.push('Acompanhamento diferenciado: ' + (child.flagAcompObs || 'ver plano de exames.'));
+        }
+
+        if (child.condMaternas && child.condMaternas.length) {
+          alertas.push('Condições maternas/vulnerabilidades: ' + child.condMaternas.join(', '));
+        }
+
+        alertas.push(resumoRiscoAntropo(riscoAntropoUltimo));
+        if (child.riscoMotivos && child.riscoMotivos.length) {
+          alertas.push('Motivos da estratificação: ' + child.riscoMotivos.join('; '));
+        }
+
+        const historicoResumo = (child.consultas && child.consultas.length) ?
+          child.consultas.map(c => c.dataConsulta + ' - ' + (c.resumo || '')).slice(-3).join(' | ')
+          : 'Sem consultas registradas.';
+
+        card.innerHTML = `
+          <div class="child-card-header">
+            <div>
+              <div class="child-name">${child.nome || 'Sem nome'}</div>
+              <div class="child-meta">
+                Nasc.: ${child.dataNasc ? formatDate(parseDate(child.dataNasc)) : '—'}
+                · Idade: ${idadeInfo.descCrono}
+              </div>
+            </div>
+            <div>${riscoLabel(child.riscoGlobal || 'habitual')}</div>
+          </div>
+          <div class="small-text">
+            Mãe/cuidador: ${child.nomeMae || '—'} · ACS: ${child.acsResponsavel || '—'} · Prontuário: ${child.numeroProntuario || '—'}
+          </div>
+          <ul class="alert-list mt-8">
+            ${alertas.map(a => `<li><span class="alert-icon">⚠️</span><span>${a}</span></li>`).join('')}
+          </ul>
+          <div class="divider"></div>
+          <div class="small-text">
+            <strong>Resumo últimas consultas:</strong> ${historicoResumo}${retornoTexto ? ' · ' + retornoTexto : ''}
+          </div>
+          <div class="mt-8 no-print" style="text-align:right;">
+            <button type="button" class="btn sm secondary btnEditar" data-id="${child.id}">✏️ Editar</button>
+            <button type="button" class="btn sm secondary btnHistorico" data-id="${child.id}">📚 Ver histórico completo</button>
+            <button type="button" class="btn sm secondary btnExcluir" data-id="${child.id}" style="color:#b71c1c; border-color:#ef9a9a;">🗑️ Excluir</button>
+          </div>
+        `;
+
+        // clique no cartão = carregar no formulário
+        card.addEventListener('click', () => carregarCriancaNoFormulario(child.id, false));
+
+        // botão histórico com stopPropagation
+        const btnHist = card.querySelector('.btnHistorico');
+        btnHist.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          abrirHistorico(child.id);
+        });
+
+        card.querySelector('.btnEditar').addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          carregarCriancaNoFormulario(child.id, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        card.querySelector('.btnExcluir').addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          excluirCrianca(child.id);
+        });
+
+        container.appendChild(card);
+      });
+  }
+
+  function contagemPorRisco() {
+    return children.reduce((acc, child) => {
+      const risco = ['habitual', 'intermediario', 'alto'].includes(child.riscoGlobal) ? child.riscoGlobal : 'habitual';
+      acc[risco]++;
+      return acc;
+    }, { habitual: 0, intermediario: 0, alto: 0 });
+  }
+
+  function atualizarRelatorioRiscos() {
+    const el = document.getElementById('relatorioRiscos');
+    if (!el) return;
+    const c = contagemPorRisco();
+    el.innerHTML = `
+      <div class="info-text"><strong>Risco habitual:</strong> ${c.habitual}<br><span class="small-text">Nascidos vivos: ${c.habitual}</span></div>
+      <div class="info-text"><strong>Risco intermediário:</strong> ${c.intermediario}<br><span class="small-text">Nascidos vivos: ${c.intermediario}</span></div>
+      <div class="info-text"><strong>Alto risco:</strong> ${c.alto}<br><span class="small-text">Nascidos vivos: ${c.alto}</span></div>`;
+  }
+
+  function excluirCrianca(id) {
+    const child = children.find(c => c.id === id);
+    if (!child) return;
+    if (!confirm(`Excluir permanentemente o cadastro de ${child.nome || 'esta criança'} e todo o histórico de consultas?`)) return;
+    children = children.filter(c => c.id !== id);
+    saveToStorage();
+    limparFormularioCrianca();
+    renderChildrenList();
+    alert('Cadastro excluído com sucesso.');
+  }
+
+  // ------- FORMULÁRIO: CARREGAR / LIMPAR / SALVAR -------
+
+  function limparFormularioCrianca() {
+    modoEdicaoCadastro = false;
+    document.getElementById('btnSalvar').innerHTML = '💾 Salvar criança & registrar consulta';
+    document.getElementById('childId').value = '';
+    document.getElementById('nome').value = '';
+    document.getElementById('nomeMae').value = '';
+    document.getElementById('acsResponsavel').value = '';
+    document.getElementById('numeroProntuario').value = '';
+    document.getElementById('dataNasc').value = '';
+    document.getElementById('igSemanas').value = '';
+    document.getElementById('prematuro').value = 'nao';
+    document.getElementById('pesoNascimento').value = '';
+    document.getElementById('apgar5').value = '';
+    document.getElementById('doencasMaternas').value = '';
+
+    document.querySelectorAll('#condMaternasGroup input[data-cond-mat]').forEach(ch => ch.checked = false);
+
+    document.getElementById('exposicaoSifilis').checked = false;
+    document.getElementById('exposicaoHiv').checked = false;
+    document.getElementById('exposicaoHep').checked = false;
+    document.getElementById('exposicaoOutras').checked = false;
+    document.getElementById('infectoObs').value = '';
+
+    document.getElementById('triagemPezinhoHospital').value = '';
+    document.getElementById('triagemPezinhoUbs').value = '';
+    document.getElementById('triagemPezinhoHospitalObs').value = '';
+    document.getElementById('triagemPezinhoUbsObs').value = '';
+    document.getElementById('triagemOlhinho').value = '';
+    document.getElementById('triagemOrelhinha').value = '';
+    document.getElementById('triagemCoracao').value = '';
+    document.getElementById('triagemLinguinha').value = '';
+
+    document.getElementById('riscoGlobal').value = 'habitual';
+    document.querySelectorAll('input[data-risco-inter], input[data-risco-alto]').forEach(ch => ch.checked = false);
+    document.getElementById('flagAcomp').checked = false;
+    document.getElementById('flagAcompObs').value = '';
+
+    document.getElementById('planoRetornoSug').value = '';
+    document.getElementById('planoRetornoLivre').value = '';
+    document.getElementById('dataRetorno').value = '';
+
+    limparConsultaAtual(false);
+
+    document.querySelectorAll('input[data-vacina]').forEach(ch => ch.checked = false);
+
+    document.getElementById('idadeBox').innerHTML =
+      '<strong>Idade na data da consulta:</strong><div>Cronológica: —</div><div>Idade corrigida (se prematuro): —</div>';
+
+    document.getElementById('riscoAntropoPill').className = 'pill small';
+    document.getElementById('riscoAntropoPill').textContent = 'Preencha os percentis para classificar.';
+    document.getElementById('statusVacinas').className = 'badge-ok';
+    document.getElementById('statusVacinas').textContent = 'Vacinas: informe data de nascimento para cálculo da idade.';
+    calcularRiscoAutomatico();
+  }
+
+  function limparConsultaAtual(manterBasicos) {
+    if (!manterBasicos) {
+      document.getElementById('dataConsulta').value = '';
+    }
+    document.getElementById('peso').value = '';
+    document.getElementById('altura').value = '';
+    document.getElementById('pc').value = '';
+    document.getElementById('imc').value = '';
+    document.getElementById('obsAntropo').value = '';
+
+    document.getElementById('pPeso').value = '';
+    document.getElementById('pAltura').value = '';
+    document.getElementById('pPc').value = '';
+    document.getElementById('pImc').value = '';
+
+    document.getElementById('desenvolvimento').value = '';
+    document.getElementById('orientacoes').value = '';
+
+    document.getElementById('planoRetornoSug').value = '';
+    document.getElementById('planoRetornoLivre').value = '';
+    document.getElementById('dataRetorno').value = '';
+
+    atualizarPillAntropo();
+  }
+
+  function carregarCriancaNoFormulario(id, somenteEditarCadastro = false) {
+    const child = children.find(c => c.id === id);
+    if (!child) return;
+
+    modoEdicaoCadastro = somenteEditarCadastro;
+    document.getElementById('btnSalvar').innerHTML = somenteEditarCadastro
+      ? '💾 Salvar alterações do cadastro'
+      : '💾 Salvar criança & registrar consulta';
+
+    document.getElementById('childId').value = child.id;
+    document.getElementById('nome').value = child.nome || '';
+    document.getElementById('nomeMae').value = child.nomeMae || '';
+    document.getElementById('acsResponsavel').value = child.acsResponsavel || '';
+    document.getElementById('numeroProntuario').value = child.numeroProntuario || '';
+    document.getElementById('dataNasc').value = child.dataNasc || '';
+    document.getElementById('igSemanas').value = child.igSemanas || '';
+    document.getElementById('prematuro').value = child.prematuro || 'nao';
+    document.getElementById('pesoNascimento').value = child.pesoNascimento || '';
+    document.getElementById('apgar5').value = child.apgar5 === 0 ? 0 : (child.apgar5 || '');
+    document.getElementById('doencasMaternas').value = child.doencasMaternas || '';
+
+    document.querySelectorAll('#condMaternasGroup input[data-cond-mat]').forEach(ch => {
+      const val = ch.getAttribute('data-cond-mat');
+      ch.checked = child.condMaternas ? child.condMaternas.includes(val) : false;
+    });
+
+    document.getElementById('exposicaoSifilis').checked = !!child.exposicaoSifilis;
+    document.getElementById('exposicaoHiv').checked = !!child.exposicaoHiv;
+    document.getElementById('exposicaoHep').checked = !!child.exposicaoHep;
+    document.getElementById('exposicaoOutras').checked = !!child.exposicaoOutras;
+    document.getElementById('infectoObs').value = child.infectoObs || '';
+    document.getElementById('riscoGlobal').value = child.riscoGlobal || 'habitual';
+    document.getElementById('flagAcomp').checked = !!child.flagAcomp;
+    document.getElementById('flagAcompObs').value = child.flagAcompObs || '';
+
+    if (child.triagens) {
+      document.getElementById('triagemPezinhoHospital').value = child.triagens.pezinhoHospital || child.triagens.pezinho || '';
+      document.getElementById('triagemPezinhoUbs').value = child.triagens.pezinhoUbs || '';
+      document.getElementById('triagemPezinhoHospitalObs').value = child.triagens.pezinhoHospitalObs || '';
+      document.getElementById('triagemPezinhoUbsObs').value = child.triagens.pezinhoUbsObs || '';
+      document.getElementById('triagemOlhinho').value = child.triagens.olhinho || '';
+      document.getElementById('triagemOrelhinha').value = child.triagens.orelhinha || '';
+      document.getElementById('triagemCoracao').value = child.triagens.coracao || '';
+      document.getElementById('triagemLinguinha').value = child.triagens.linguinha || '';
+    } else {
+      document.getElementById('triagemPezinhoHospital').value = '';
+      document.getElementById('triagemPezinhoUbs').value = '';
+      document.getElementById('triagemPezinhoHospitalObs').value = '';
+      document.getElementById('triagemPezinhoUbsObs').value = '';
+      document.getElementById('triagemOlhinho').value = '';
+      document.getElementById('triagemOrelhinha').value = '';
+      document.getElementById('triagemCoracao').value = '';
+      document.getElementById('triagemLinguinha').value = '';
+    }
+
+    document.querySelectorAll('input[data-risco-inter]').forEach(ch => ch.checked = (child.criteriosIntermediarios || []).includes(ch.dataset.riscoInter));
+    document.querySelectorAll('input[data-risco-alto]').forEach(ch => ch.checked = (child.criteriosAltoRisco || []).includes(ch.dataset.riscoAlto));
+
+    document.querySelectorAll('input[data-vacina]').forEach(ch => {
+      const key = ch.dataset.vacina;
+      ch.checked = child.vacinas ? !!child.vacinas[key] : false;
+    });
+
+    limparConsultaAtual(true);
+    if (child.consultas && child.consultas.length) {
+      const ult = child.consultas[child.consultas.length - 1];
+      document.getElementById('dataConsulta').value = ult.dataConsulta || '';
+      document.getElementById('peso').value = ult.peso || '';
+      document.getElementById('altura').value = ult.altura || '';
+      document.getElementById('pc').value = ult.pc || '';
+      document.getElementById('imc').value = ult.imc || '';
+      document.getElementById('obsAntropo').value = ult.obsAntropo || '';
+
+      document.getElementById('pPeso').value = ult.pPeso || '';
+      document.getElementById('pAltura').value = ult.pAltura || '';
+      document.getElementById('pPc').value = ult.pPc || '';
+      document.getElementById('pImc').value = ult.pImc || '';
+
+      document.getElementById('desenvolvimento').value = ult.desenvolvimento || '';
+      document.getElementById('orientacoes').value = ult.orientacoes || '';
+
+      document.getElementById('planoRetornoSug').value = ult.planoRetornoSug || '';
+      document.getElementById('planoRetornoLivre').value = ult.planoRetornoLivre || '';
+      document.getElementById('dataRetorno').value = ult.dataRetorno || '';
+
+      const riscoAnt = ult.riscoAntropo;
+      const pill = document.getElementById('riscoAntropoPill');
+      pill.className = 'pill small';
+      if (riscoAnt === 'alto') {
+        pill.classList.add('alto');
+        pill.textContent = 'Antropometria: alto risco (última consulta).';
+      } else if (riscoAnt === 'intermediario') {
+        pill.classList.add('inter');
+        pill.textContent = 'Antropometria: risco intermediário (última consulta).';
+      } else if (riscoAnt === 'habitual') {
+        pill.classList.add('habitual');
+        pill.textContent = 'Antropometria: faixa habitual (última consulta).';
+      } else {
+        pill.textContent = 'Preencha os percentis para classificar.';
+      }
+    }
+
+    atualizarIdadeBox();
+    atualizarStatusVacinas();
+    calcularRiscoAutomatico();
+
+    document.querySelectorAll('.child-card').forEach(c => {
+      c.classList.toggle('active', c.dataset.id === String(id));
+    });
+  }
+
+  function calcularImc() {
+    const peso = parseFloat((document.getElementById('peso').value || '').replace(',', '.'));
+    const alturaCm = parseFloat((document.getElementById('altura').value || '').replace(',', '.'));
+    if (!peso || !alturaCm) {
+      document.getElementById('imc').value = '';
+      return;
+    }
+    const alturaM = alturaCm / 100;
+    const imc = peso / (alturaM * alturaM);
+    if (!isNaN(imc)) {
+      document.getElementById('imc').value = imc.toFixed(2);
+    }
+  }
+
+  function atualizarIdadeBox() {
+    const dataNasc = document.getElementById('dataNasc').value;
+    const dataConsulta = document.getElementById('dataConsulta').value || new Date().toISOString().slice(0,10);
+    const ig = parseInt(document.getElementById('igSemanas').value, 10) || null;
+    const ref = parseDate(dataConsulta);
+    const info = agesAt(ref, dataNasc, ig);
+
+    const box = document.getElementById('idadeBox');
+    box.innerHTML = `
+      <strong>Idade na data da consulta (${formatDate(ref)}):</strong>
+      <div>Cronológica: ${info.descCrono}</div>
+      <div>Idade corrigida (se prematuro): ${info.descCorrigida}</div>
+    `;
+  }
+
+  function atualizarStatusVacinas() {
+    const dataNasc = document.getElementById('dataNasc').value;
+    if (!dataNasc) {
+      document.getElementById('statusVacinas').className = 'badge-ok';
+      document.getElementById('statusVacinas').textContent = 'Vacinas: informe data de nascimento para cálculo da idade.';
+      return;
+    }
+    const hoje = new Date();
+    const idadeInfo = agesAt(hoje, dataNasc, null);
+    const idadeMeses = idadeInfo.mesesCrono;
+
+    const childTemp = {
+      vacinas: {}
+    };
+    document.querySelectorAll('input[data-vacina]').forEach(ch => {
+      childTemp.vacinas[ch.dataset.vacina] = ch.checked;
+    });
+
+    const pend = vacinasPendentes(childTemp, idadeMeses);
+    const el = document.getElementById('statusVacinas');
+    if (!pend.length) {
+      el.className = 'badge-ok';
+      el.textContent = 'Vacinação em dia para a idade (considerando doses marcadas).';
+    } else {
+      el.className = 'badge-alert';
+      el.textContent = 'Vacinas atrasadas: ' + pend.join(', ');
+    }
+  }
+
+  // sugestão automática de retorno conforme risco
+  function sugerirRetornoPorRisco() {
+    const risco = document.getElementById('riscoGlobal').value;
+    const select = document.getElementById('planoRetornoSug');
+    if (select.value) return; // não sobrescreve escolha manual
+    if (risco === 'alto') select.value = '1m';
+    else if (risco === 'intermediario') select.value = '2m';
+    else select.value = '3m';
+  }
+
+  function descricaoRetorno(code) {
+    if (!code) return '';
+    if (code === '15d') return 'retorno em 15 dias';
+    if (code === '1m') return 'retorno em 1 mês';
+    if (code === '2m') return 'retorno em 2 meses';
+    if (code === '3m') return 'retorno em 3 meses';
+    return '';
+  }
+
+  function somaPeriodoData(dataStr, code) {
+    const d = parseDate(dataStr);
+    if (!d || !code) return '';
+    const result = new Date(d.getTime());
+    if (code === '15d') {
+      result.setDate(result.getDate() + 15);
+    } else if (code === '1m') {
+      result.setMonth(result.getMonth() + 1);
+    } else if (code === '2m') {
+      result.setMonth(result.getMonth() + 2);
+    } else if (code === '3m') {
+      result.setMonth(result.getMonth() + 3);
+    }
+    return formatDate(result);
+  }
+
+  function salvarCriancaEConsulta() {
+    const idExistente = document.getElementById('childId').value;
+    const nome = document.getElementById('nome').value.trim();
+    const dataNasc = document.getElementById('dataNasc').value;
+
+    if (!nome || !dataNasc) {
+      alert('Informe pelo menos nome da criança e data de nascimento.');
+      return;
+    }
+
+    const nomeMae = document.getElementById('nomeMae').value.trim();
+    const acsResponsavel = document.getElementById('acsResponsavel').value.trim();
+    const numeroProntuario = document.getElementById('numeroProntuario').value.trim();
+    const igSemanas = document.getElementById('igSemanas').value ? parseInt(document.getElementById('igSemanas').value,10) : null;
+    const prematuro = document.getElementById('prematuro').value;
+    const pesoNascimento = document.getElementById('pesoNascimento').value ? Number(document.getElementById('pesoNascimento').value) : null;
+    const apgar5 = document.getElementById('apgar5').value === '' ? null : Number(document.getElementById('apgar5').value);
+    const doencasMaternas = document.getElementById('doencasMaternas').value.trim();
+
+    const condMaternas = [];
+    document.querySelectorAll('#condMaternasGroup input[data-cond-mat]').forEach(ch => {
+      if (ch.checked) condMaternas.push(ch.getAttribute('data-cond-mat'));
+    });
+
+    const exposicaoSifilis = document.getElementById('exposicaoSifilis').checked;
+    const exposicaoHiv = document.getElementById('exposicaoHiv').checked;
+    const exposicaoHep = document.getElementById('exposicaoHep').checked;
+    const exposicaoOutras = document.getElementById('exposicaoOutras').checked;
+    const infectoObs = document.getElementById('infectoObs').value.trim();
+    const classificacaoAutomatica = calcularRiscoAutomatico();
+    const riscoGlobal = classificacaoAutomatica.risco;
+    const flagAcomp = document.getElementById('flagAcomp').checked;
+    const flagAcompObs = document.getElementById('flagAcompObs').value.trim();
+
+    const triagens = obterTriagensFormulario();
+    const criteriosIntermediarios = [...document.querySelectorAll('input[data-risco-inter]:checked')].map(ch => ch.dataset.riscoInter);
+    const criteriosAltoRisco = [...document.querySelectorAll('input[data-risco-alto]:checked')].map(ch => ch.dataset.riscoAlto);
+
+    const dataConsulta = document.getElementById('dataConsulta').value || new Date().toISOString().slice(0,10);
+    const peso = document.getElementById('peso').value;
+    const altura = document.getElementById('altura').value;
+    const pc = document.getElementById('pc').value;
+    const imc = document.getElementById('imc').value;
+    const obsAntropo = document.getElementById('obsAntropo').value.trim();
+
+    const pPeso = document.getElementById('pPeso').value;
+    const pAltura = document.getElementById('pAltura').value;
+    const pPc = document.getElementById('pPc').value;
+    const pImc = document.getElementById('pImc').value;
+
+    const desenvolvimento = document.getElementById('desenvolvimento').value.trim();
+    const orientacoes = document.getElementById('orientacoes').value.trim();
+
+    const planoRetornoSug = document.getElementById('planoRetornoSug').value;
+    const planoRetornoLivre = document.getElementById('planoRetornoLivre').value.trim();
+    const dataRetorno = document.getElementById('dataRetorno').value;
+    const planoRetornoSugDescr = descricaoRetorno(planoRetornoSug);
+    const proximaConsultaPrevista = dataRetorno ? formatDate(parseDate(dataRetorno)) : somaPeriodoData(dataConsulta, planoRetornoSug);
+
+    const pPesoNum = pPeso ? parseFloat(pPeso.replace(',', '.')) : null;
+    const pAlturaNum = pAltura ? parseFloat(pAltura.replace(',', '.')) : null;
+    const pPcNum = pPc ? parseFloat(pPc.replace(',', '.')) : null;
+    const pImcNum = pImc ? parseFloat(pImc.replace(',', '.')) : null;
+
+    const riscoAntropo = calculaRiscoAntropo(pPesoNum, pAlturaNum, pPcNum, pImcNum);
+
+    const idadeInfo = agesAt(parseDate(dataConsulta), dataNasc, igSemanas);
+    const resumoConsulta = [];
+    if (peso) resumoConsulta.push(`P: ${peso} kg`);
+    if (altura) resumoConsulta.push(`A: ${altura} cm`);
+    if (pc) resumoConsulta.push(`PC: ${pc} cm`);
+    resumoConsulta.push(`Idade: ${idadeInfo.descCrono}`);
+    if (riscoAntropo) resumoConsulta.push(`Antropo: ${riscoAntropo}`);
+    if (planoRetornoSugDescr) resumoConsulta.push(`Retorno: ${planoRetornoSugDescr}`);
+
+    const consulta = {
+      dataConsulta,
+      idadeDesc: idadeInfo.descCrono,
+      idadeCorrigidaDesc: idadeInfo.descCorrigida,
+      peso,
+      altura,
+      pc,
+      imc,
+      obsAntropo,
+      pPeso,
+      pAltura,
+      pPc,
+      pImc,
+      riscoAntropo,
+      desenvolvimento,
+      orientacoes,
+      planoRetornoSug,
+      planoRetornoSugDescr,
+      planoRetornoLivre,
+      dataRetorno,
+      proximaConsultaPrevista,
+      resumo: resumoConsulta.join(' · ')
+    };
+
+    const vacinas = {};
+    document.querySelectorAll('input[data-vacina]').forEach(ch => {
+      vacinas[ch.dataset.vacina] = ch.checked;
+    });
+
+    let child;
+    if (idExistente) {
+      child = children.find(c => c.id === idExistente);
+      if (!child) {
+        child = { id: idExistente, consultas: [] };
+        children.push(child);
+      }
+    } else {
+      child = {
+        id: 'c_' + Date.now(),
+        consultas: []
+      };
+      children.push(child);
+    }
+
+    child.nome = nome;
+    child.nomeMae = nomeMae;
+    child.acsResponsavel = acsResponsavel;
+    child.numeroProntuario = numeroProntuario;
+    child.dataNasc = dataNasc;
+    child.igSemanas = igSemanas;
+    child.prematuro = prematuro;
+    child.pesoNascimento = pesoNascimento;
+    child.apgar5 = apgar5;
+    child.doencasMaternas = doencasMaternas;
+    child.condMaternas = condMaternas;
+    child.exposicaoSifilis = exposicaoSifilis;
+    child.exposicaoHiv = exposicaoHiv;
+    child.exposicaoHep = exposicaoHep;
+    child.exposicaoOutras = exposicaoOutras;
+    child.infectoObs = infectoObs;
+    child.riscoGlobal = riscoGlobal;
+    child.riscoMotivos = classificacaoAutomatica.motivos;
+    child.criteriosIntermediarios = criteriosIntermediarios;
+    child.criteriosAltoRisco = criteriosAltoRisco;
+    child.flagAcomp = flagAcomp;
+    child.flagAcompObs = flagAcompObs;
+    child.vacinas = vacinas;
+    child.triagens = triagens;
+
+    if (!Array.isArray(child.consultas)) child.consultas = [];
+    if (!modoEdicaoCadastro) child.consultas.push(consulta);
+
+    saveToStorage();
+    renderChildrenList();
+    carregarCriancaNoFormulario(child.id, modoEdicaoCadastro);
+
+    alert(modoEdicaoCadastro ? 'Cadastro atualizado com sucesso.' : 'Informações salvas com sucesso.');
+  }
+
+  // ------- PDF / RESUMO GERAL -------
+
+  function prepararTabelaImpressao() {
+    const tbody = document.getElementById('printTableBody');
+    tbody.innerHTML = '';
+
+    const hoje = new Date();
+    const contagem = contagemPorRisco();
+    document.getElementById('printResumoRiscos').innerHTML = `<strong>Total de nascidos vivos acompanhados: ${children.length}</strong><br>Risco habitual: ${contagem.habitual} · Risco intermediário: ${contagem.intermediario} · Alto risco: ${contagem.alto}`;
+
+    children
+      .sort((a,b) => (a.nome || '').localeCompare(b.nome || ''))
+      .forEach(child => {
+        const idadeInfo = agesAt(hoje, child.dataNasc, child.igSemanas ? Number(child.igSemanas) : null);
+        const idadeMeses = idadeInfo.mesesCrono;
+        const pendVac = vacinasPendentes(child, idadeMeses);
+        const vacTexto = pendVac.length
+          ? 'Atrasadas: ' + pendVac.join(', ')
+          : 'Em dia (para doses marcadas).';
+
+        let infectoTexto = [];
+        if (child.exposicaoSifilis) infectoTexto.push('Exposição sífilis');
+        if (child.exposicaoHiv) infectoTexto.push('Exposição HIV');
+        if (child.exposicaoHep) infectoTexto.push('Exposição hepatites');
+        if (child.exposicaoOutras) infectoTexto.push('Outras infecções congênitas');
+        if (child.doencasMaternas) infectoTexto.push('Outras maternas: ' + child.doencasMaternas);
+        if (child.condMaternas && child.condMaternas.length) infectoTexto.push('Vulnerab.: ' + child.condMaternas.join(', '));
+
+        const triMsgs = triagensResumo(child.triagens);
+        if (triMsgs.length) infectoTexto.push('Triagens: ' + triMsgs.join('; '));
+
+        if (child.flagAcomp) infectoTexto.push('Acomp. diferenciado: ' + (child.flagAcompObs || 'ver plano.'));
+
+        if (!infectoTexto.length) infectoTexto.push('—');
+
+        let ultima = child.consultas && child.consultas.length
+          ? child.consultas[child.consultas.length - 1]
+          : null;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="border-bottom:1px solid #eee; padding:3px 4px;">${child.nome || ''}<br><small>Pront.: ${child.numeroProntuario || '—'} · ACS: ${child.acsResponsavel || '—'}</small></td>
+          <td style="border-bottom:1px solid #eee; padding:3px 4px;">
+            ${child.dataNasc ? formatDate(parseDate(child.dataNasc)) : '—'}
+            <br>Idade: ${idadeInfo.descCrono}
+          </td>
+          <td style="border-bottom:1px solid #eee; padding:3px 4px;">
+            ${child.riscoGlobal || 'habitual'}
+          </td>
+          <td style="border-bottom:1px solid #eee; padding:3px 4px;">${vacTexto}</td>
+          <td style="border-bottom:1px solid #eee; padding:3px 4px;">${infectoTexto.join(' · ')}</td>
+          <td style="border-bottom:1px solid #eee; padding:3px 4px;">
+            ${ultima ? (formatDate(parseDate(ultima.dataConsulta)) + ' · ' + (ultima.resumo || '')) : 'Sem consultas.'}
+            ${ultima && ultima.proximaConsultaPrevista ? '<br>Próx. prevista: ' + ultima.proximaConsultaPrevista : ''}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+  }
+
+  function mostrarResumoPdf() {
+    prepararTabelaImpressao();
+    document.getElementById('appView').style.display = 'none';
+    document.getElementById('printView').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+  function voltarAoApp() {
+    document.getElementById('printView').style.display = 'none';
+    document.getElementById('appView').style.display = 'block';
+  }
+
+  function imprimirAgora() {
+    window.print();
+  }
+
+  // ------- HISTÓRICO COMPLETO + CURVAS -------
+
+  function abrirHistorico(id) {
+    const child = children.find(c => c.id === id);
+    if (!child) return;
+
+    const titulo = document.getElementById('historicoTitulo');
+    const body = document.getElementById('historicoBody');
+
+    const hoje = new Date();
+    const idadeInfoHoje = agesAt(hoje, child.dataNasc, child.igSemanas ? Number(child.igSemanas) : null);
+
+    titulo.textContent = `Histórico de ${child.nome || ''} (${idadeInfoHoje.descCrono})`;
+
+    const consultas = Array.isArray(child.consultas) ? child.consultas : [];
+
+    let tabelaHtml = '';
+    if (!consultas.length) {
+      tabelaHtml = '<p>Sem consultas registradas.</p>';
+    } else {
+      tabelaHtml += `
+        <table class="hist-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Idade</th>
+              <th>Peso (kg)</th>
+              <th>Altura (cm)</th>
+              <th>PC (cm)</th>
+              <th>P Peso</th>
+              <th>P Alt</th>
+              <th>P PC</th>
+              <th>P IMC</th>
+              <th>Retorno</th>
+              <th>Resumo</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+      consultas.forEach(c => {
+        tabelaHtml += `
+          <tr>
+            <td>${c.dataConsulta ? formatDate(parseDate(c.dataConsulta)) : ''}</td>
+            <td>${c.idadeDesc || ''}</td>
+            <td>${c.peso || ''}</td>
+            <td>${c.altura || ''}</td>
+            <td>${c.pc || ''}</td>
+            <td>${c.pPeso || ''}</td>
+            <td>${c.pAltura || ''}</td>
+            <td>${c.pPc || ''}</td>
+            <td>${c.pImc || ''}</td>
+            <td>${c.planoRetornoSugDescr || ''}${c.proximaConsultaPrevista ? ' (' + c.proximaConsultaPrevista + ')' : ''}</td>
+            <td>${c.resumo || ''}</td>
+          </tr>
+        `;
+      });
+      tabelaHtml += '</tbody></table>';
+    }
+
+    const triMsgs = triagensResumo(child.triagens);
+    const triTexto = triMsgs.length ? triMsgs.join('; ') : 'Triagens sem alterações registradas ou não informadas.';
+
+    body.innerHTML = `
+      <p>
+        <strong>Dados gerais:</strong><br>
+        Nasc.: ${child.dataNasc ? formatDate(parseDate(child.dataNasc)) : '—'} · Idade hoje: ${idadeInfoHoje.descCrono}<br>
+        Risco global: ${child.riscoGlobal || 'habitual'}<br>
+        ${child.riscoMotivos && child.riscoMotivos.length ? 'Motivos: ' + child.riscoMotivos.join('; ') + '<br>' : ''}
+        Triagens neonatais: ${triTexto}<br>
+        ${child.flagAcomp ? ('Acompanhamento diferenciado: ' + (child.flagAcompObs || 'ver plano registrado.')) : ''}
+      </p>
+      <h4>Tabela de consultas</h4>
+      ${tabelaHtml}
+      <h4 style="margin-top:12px;">Curvas de desenvolvimento (percentis)</h4>
+      <p class="small-text">
+        Gráfico simplificado com evolução dos percentis ao longo das consultas. Cada ponto representa uma consulta.
+      </p>
+      <div id="curvePeso" class="curve-container"></div>
+      <div id="curveAltura" class="curve-container"></div>
+      <div id="curvePc" class="curve-container"></div>
+      <div id="curveImc" class="curve-container"></div>
+    `;
+
+    const consultasNorm = consultas.map((c, idx) => ({
+      idx,
+      data: c.dataConsulta || '',
+      idade: c.idadeDesc || '',
+      pPeso: c.pPeso ? parseFloat(String(c.pPeso).replace(',', '.')) : null,
+      pAltura: c.pAltura ? parseFloat(String(c.pAltura).replace(',', '.')) : null,
+      pPc: c.pPc ? parseFloat(String(c.pPc).replace(',', '.')) : null,
+      pImc: c.pImc ? parseFloat(String(c.pImc).replace(',', '.')) : null
+    }));
+
+    desenharCurvaPercentil(consultasNorm, 'pPeso', 'curvePeso', 'Peso/idade (percentil)');
+    desenharCurvaPercentil(consultasNorm, 'pAltura', 'curveAltura', 'Comprimento/altura por idade (percentil)');
+    desenharCurvaPercentil(consultasNorm, 'pPc', 'curvePc', 'PC por idade (percentil)');
+    desenharCurvaPercentil(consultasNorm, 'pImc', 'curveImc', 'IMC por idade (percentil)');
+
+    document.getElementById('historicoModal').style.display = 'flex';
+  }
+
+  function fecharHistorico() {
+    document.getElementById('historicoModal').style.display = 'none';
+  }
+
+  function desenharCurvaPercentil(consultas, campo, containerId, titulo) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const pontos = consultas.filter(c => c[campo] !== null && !isNaN(c[campo]));
+    if (!pontos.length) {
+      container.innerHTML = `<div class="curve-title">${titulo}</div><p class="small-text">Sem dados de percentil registrados.</p>`;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="curve-title">${titulo}</div>
+      <div class="curve-plot"></div>
+      <div class="curve-labels"></div>
+    `;
+
+    const plot = container.querySelector('.curve-plot');
+    const labelsDiv = container.querySelector('.curve-labels');
+
+    const n = pontos.length;
+    const denom = Math.max(1, n - 1);
+
+    pontos.forEach((p, index) => {
+      const val = Math.max(0, Math.min(100, p[campo]));
+      const x = (index / denom) * 100;
+      const y = val;
+
+      const dot = document.createElement('div');
+      dot.className = 'curve-point';
+      dot.style.left = x + '%';
+      dot.style.bottom = y + '%';
+      dot.title = `${p.idade || ''} · P${val.toFixed(1)} (${p.data ? formatDate(parseDate(p.data)) : ''})`;
+      plot.appendChild(dot);
+
+      const label = document.createElement('div');
+      label.className = 'curve-label';
+      label.textContent = p.idade || (p.data ? formatDate(parseDate(p.data)) : '');
+      labelsDiv.appendChild(label);
+    });
+  }
+
+  // ------- EVENTOS & INICIALIZAÇÃO -------
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadFromStorage();
+    renderChildrenList();
+
+    document.getElementById('btnNovaCrianca').addEventListener('click', () => {
+      limparFormularioCrianca();
+      document.querySelectorAll('.child-card').forEach(c => c.classList.remove('active'));
+    });
+
+    document.getElementById('btnLimparConsulta').addEventListener('click', () => {
+      limparConsultaAtual(true);
+    });
+
+    document.getElementById('btnSalvar').addEventListener('click', salvarCriancaEConsulta);
+
+    document.getElementById('btnImprimirPdf').addEventListener('click', mostrarResumoPdf);
+
+    document.getElementById('peso').addEventListener('input', calcularImc);
+    document.getElementById('altura').addEventListener('input', calcularImc);
+
+    ['pPeso', 'pAltura', 'pPc', 'pImc'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        atualizarPillAntropo();
+        calcularRiscoAutomatico();
+      });
+    });
+
+    ['dataNasc', 'dataConsulta', 'igSemanas'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        atualizarIdadeBox();
+        atualizarStatusVacinas();
+        calcularRiscoAutomatico();
+      });
+    });
+
+    document.querySelectorAll('input[data-vacina]').forEach(ch => {
+      ch.addEventListener('change', () => {
+        atualizarStatusVacinas();
+        calcularRiscoAutomatico();
+      });
+    });
+
+    ['pesoNascimento', 'apgar5'].forEach(id => document.getElementById(id).addEventListener('input', calcularRiscoAutomatico));
+    document.querySelectorAll('input[data-risco-inter], input[data-risco-alto], #condMaternasGroup input[data-cond-mat], #exposicaoSifilis, #exposicaoHiv, #exposicaoHep, #exposicaoOutras').forEach(ch => ch.addEventListener('change', calcularRiscoAutomatico));
+    ['triagemPezinhoHospital','triagemPezinhoUbs','triagemOlhinho','triagemOrelhinha','triagemCoracao','triagemLinguinha'].forEach(id => document.getElementById(id).addEventListener('change', calcularRiscoAutomatico));
+
+    document.getElementById('filtroNome').addEventListener('input', renderChildrenList);
+    document.getElementById('filtroRisco').addEventListener('change', renderChildrenList);
+
+    // Exportar / importar
+    document.getElementById('btnExportar').addEventListener('click', exportarBackup);
+    document.getElementById('btnImportar').addEventListener('click', () => {
+      document.getElementById('inputImportar').click();
+    });
+    document.getElementById('inputImportar').addEventListener('change', (e) => {
+      const arquivo = e.target.files[0];
+      importarBackup(arquivo);
+      e.target.value = '';
+    });
+
+    // Fechar histórico com ESC
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        fecharHistorico();
+      }
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const auth = window._auth;
+    const fns = window._authFns || {};
+    const onAuthStateChanged = fns.onAuthStateChanged;
+    const signInWithEmailAndPassword = fns.signInWithEmailAndPassword;
+    const signOut = fns.signOut;
+
+    const loginContainer = document.getElementById("login-container");
+    const appView = document.getElementById("appView");
+    const headerElm = document.querySelector("header.no-print");
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const logoutBtn = document.getElementById("logout-btn");
+    const loginButton = document.getElementById("login-submit");
+
+    function showLoggedIn() {
+      if (loginContainer) loginContainer.style.display = "none";
+      if (headerElm) headerElm.classList.remove("app-auth-hidden");
+      if (appView) appView.classList.remove("app-auth-hidden");
+      if (logoutBtn) logoutBtn.style.display = "inline-flex";
+    }
+
+    function showLoggedOut() {
+      if (loginContainer) loginContainer.style.display = "block";
+      if (headerElm) headerElm.classList.add("app-auth-hidden");
+      if (appView) appView.classList.add("app-auth-hidden");
+      if (logoutBtn) logoutBtn.style.display = "none";
+      if (loginButton) {
+        loginButton.disabled = false;
+        loginButton.textContent = "Entrar";
+      }
+    }
+
+    if (loginForm && signInWithEmailAndPassword && auth) {
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (loginError) {
+          loginError.style.display = "none";
+          loginError.textContent = "";
+        }
+        if (loginButton) {
+          loginButton.disabled = true;
+          loginButton.textContent = "Entrando...";
+        }
+
+        const email = document.getElementById("login-email").value.trim();
+        const senha = document.getElementById("login-password").value;
+
+        try {
+          await signInWithEmailAndPassword(auth, email, senha);
+        } catch (err) {
+          console.error(err);
+          if (loginError) {
+            loginError.textContent = "E-mail ou senha inválidos.";
+            loginError.style.display = "block";
+          }
+          if (loginButton) {
+            loginButton.disabled = false;
+            loginButton.textContent = "Entrar";
+          }
+        }
+      });
+    }
+
+    if (logoutBtn && signOut && auth) {
+      logoutBtn.addEventListener("click", async function () {
+        try {
+          await signOut(auth);
+        } catch (err) {
+          console.error(err);
+        }
+      });
+    }
+
+    if (onAuthStateChanged && auth) {
+      onAuthStateChanged(auth, function (user) {
+        if (user) {
+          showLoggedIn();
+        } else {
+          showLoggedOut();
+        }
+      });
+    } else {
+      // Se Firebase não carregou por algum motivo, deixa o app visível para não travar o uso.
+      if (appView) appView.classList.remove("app-auth-hidden");
+      if (headerElm) headerElm.classList.remove("app-auth-hidden");
+      if (loginContainer) loginContainer.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>
