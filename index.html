@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -956,7 +957,7 @@
 
       <h3>Vacinas</h3>
       <p class="small-text">
-        Marque as doses já realizadas. O sistema alerta automaticamente as que estão atrasadas para a idade.
+        Calendário Nacional de Vacinação 2026. Marque as doses realizadas; o sistema alerta automaticamente as doses de rotina atrasadas para a idade.
       </p>
       <div class="grid-3">
         <div>
@@ -971,7 +972,7 @@
           <div class="field-inline">
             <label class="chip"><input type="checkbox" data-vacina="penta1"> Penta 1</label>
             <label class="chip"><input type="checkbox" data-vacina="vip1"> VIP 1</label>
-            <label class="chip"><input type="checkbox" data-vacina="pneumo1"> Pneumo 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="pneumo1"> Pneumocócica 20V - 1ª dose</label>
             <label class="chip"><input type="checkbox" data-vacina="rota1"> Rota 1</label>
           </div>
         </div>
@@ -980,7 +981,7 @@
           <div class="field-inline">
             <label class="chip"><input type="checkbox" data-vacina="penta2"> Penta 2</label>
             <label class="chip"><input type="checkbox" data-vacina="vip2"> VIP 2</label>
-            <label class="chip"><input type="checkbox" data-vacina="pneumo2"> Pneumo 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="pneumo2"> Pneumocócica 10V - 2ª dose</label>
             <label class="chip"><input type="checkbox" data-vacina="rota2"> Rota 2</label>
           </div>
         </div>
@@ -1004,28 +1005,23 @@
           <div class="field-inline">
             <label class="chip"><input type="checkbox" data-vacina="penta3"> Penta 3</label>
             <label class="chip"><input type="checkbox" data-vacina="vip3"> VIP 3</label>
-            <label class="chip"><input type="checkbox" data-vacina="pneumo3"> Pneumo 3</label>
             <label class="chip"><input type="checkbox" data-vacina="influenza1"> Influenza 1ª dose</label>
+            <label class="chip"><input type="checkbox" data-vacina="covid1"> COVID-19 1ª dose</label>
           </div>
         </div>
         <div>
-          <label>9–12 meses</label>
+          <label>9 meses</label>
           <div class="field-inline">
-            <label class="chip"><input type="checkbox" data-vacina="fa"> Febre amarela</label>
+            <label class="chip"><input type="checkbox" data-vacina="covid3"> COVID-19 3ª dose</label>
+            <label class="chip"><input type="checkbox" data-vacina="fa"> Febre amarela - 1ª dose</label>
+          </div>
+        </div>
+        <div>
+          <label>12 meses</label>
+          <div class="field-inline">
             <label class="chip"><input type="checkbox" data-vacina="triplice1"> Tríplice viral 1</label>
-            <label class="chip"><input type="checkbox" data-vacina="pneumoRef"> Pneumo reforço</label>
-            <label class="chip"><input type="checkbox" data-vacina="meningRef"> Meningocócica ACWY reforço</label>
-            <label class="chip"><input type="checkbox" data-vacina="hepA"> Hep A</label>
-          </div>
-        </div>
-        <div>
-          <label>15–18 meses</label>
-          <div class="field-inline">
-            <label class="chip"><input type="checkbox" data-vacina="dtpR1"> DTP ref 1</label>
-            <label class="chip"><input type="checkbox" data-vacina="vopR1"> VOP ref 1</label>
-            <label class="chip"><input type="checkbox" data-vacina="triplice2"> Tríplice viral 2</label>
-            <label class="chip"><input type="checkbox" data-vacina="dtpR2"> DTP ref 2</label>
-            <label class="chip"><input type="checkbox" data-vacina="vopR2"> VOP ref 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="pneumoRef"> Pneumocócica 20V - reforço</label>
+            <label class="chip"><input type="checkbox" data-vacina="meningRef"> Meningocócica ACWY</label>
           </div>
         </div>
       </div>
@@ -1033,10 +1029,48 @@
       <div class="grid-3 mt-8">
         <div>
           <label>7 meses</label>
-          <div class="field-inline"><label class="chip"><input type="checkbox" data-vacina="influenza2"> Influenza 2ª dose</label></div>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="influenza2"> Influenza 2ª dose*</label>
+            <label class="chip"><input type="checkbox" data-vacina="covid2"> COVID-19 2ª dose</label>
+          </div>
         </div>
-        <div></div><div></div>
+        <div>
+          <label>15 meses</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="dtpR1"> DTP ref 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="vopR1"> VIP ref 1</label>
+            <label class="chip"><input type="checkbox" data-vacina="triplice2"> Tríplice viral 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="varicela1"> Varicela 1ª dose</label>
+            <label class="chip"><input type="checkbox" data-vacina="hepA"> Hepatite A</label>
+          </div>
+        </div>
+        <div>
+          <label>Influenza anual</label>
+          <div class="field-inline"><label class="chip"><input type="checkbox" data-vacina="influenzaAnual"> Campanha/ano atual</label></div>
+        </div>
       </div>
+
+      <div class="grid-3 mt-8">
+        <div>
+          <label>4 anos</label>
+          <div class="field-inline">
+            <label class="chip"><input type="checkbox" data-vacina="dtpR2"> DTP ref 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="vopR2"> VIP ref 2</label>
+            <label class="chip"><input type="checkbox" data-vacina="varicela2"> Varicela 2ª dose</label>
+            <label class="chip"><input type="checkbox" data-vacina="faRef"> Febre amarela - reforço</label>
+          </div>
+        </div>
+        <div>
+          <label>5 anos - somente povos indígenas</label>
+          <div class="field-inline"><label class="chip"><input type="checkbox" data-vacina="pneumoIndigena5"> Pneumocócica 20V</label></div>
+        </div>
+        <div>
+          <label>9 anos</label>
+          <div class="field-inline"><label class="chip"><input type="checkbox" data-vacina="hpv"> HPV4 - dose única</label></div>
+        </div>
+      </div>
+
+      <p class="small-text">* A 2ª dose de influenza é indicada somente no primeiro esquema, com intervalo de 30 dias. Depois, aplicar 1 dose anual dos 6 meses até menores de 6 anos. A pneumocócica aos 5 anos destina-se somente aos povos indígenas sem histórico de vacina pneumocócica conjugada e não entra no alerta automático.</p>
 
       <div class="info-text">
         <span id="statusVacinas" class="badge-ok">Vacinas: informe data de nascimento para cálculo da idade.</span>
@@ -1254,36 +1288,41 @@
 
     { key: 'penta1', label: 'Penta 1', idadeMinMeses: 2 },
     { key: 'vip1', label: 'VIP 1', idadeMinMeses: 2 },
-    { key: 'pneumo1', label: 'Pneumo 1', idadeMinMeses: 2 },
+    { key: 'pneumo1', label: 'Pneumocócica 20V - 1ª dose', idadeMinMeses: 2 },
     { key: 'rota1', label: 'Rota 1', idadeMinMeses: 2 },
     { key: 'mening1', label: 'Meningocócica C 1', idadeMinMeses: 3 },
 
     { key: 'penta2', label: 'Penta 2', idadeMinMeses: 4 },
     { key: 'vip2', label: 'VIP 2', idadeMinMeses: 4 },
-    { key: 'pneumo2', label: 'Pneumo 2', idadeMinMeses: 4 },
+    { key: 'pneumo2', label: 'Pneumocócica 10V - 2ª dose', idadeMinMeses: 4 },
     { key: 'rota2', label: 'Rota 2', idadeMinMeses: 4 },
     { key: 'mening2', label: 'Meningocócica C 2', idadeMinMeses: 5 },
 
     { key: 'penta3', label: 'Penta 3', idadeMinMeses: 6 },
     { key: 'vip3', label: 'VIP 3', idadeMinMeses: 6 },
-    { key: 'pneumo3', label: 'Pneumo 3', idadeMinMeses: 6 },
     { key: 'influenza1', label: 'Influenza 1ª dose', idadeMinMeses: 6 },
+    { key: 'covid1', label: 'COVID-19 1ª dose', idadeMinMeses: 6 },
 
     { key: 'influenza2', label: 'Influenza 2ª dose', idadeMinMeses: 7 },
+    { key: 'covid2', label: 'COVID-19 2ª dose', idadeMinMeses: 7 },
 
     { key: 'fa', label: 'FA 9m+', idadeMinMeses: 9 },
+    { key: 'covid3', label: 'COVID-19 3ª dose', idadeMinMeses: 9 },
 
     { key: 'triplice1', label: 'Tríplice 1', idadeMinMeses: 12 },
-    { key: 'pneumoRef', label: 'Pneumo ref', idadeMinMeses: 12 },
-    { key: 'meningRef', label: 'Meningocócica ACWY reforço', idadeMinMeses: 12 },
-    { key: 'hepA', label: 'Hep A', idadeMinMeses: 12 },
-
+    { key: 'pneumoRef', label: 'Pneumocócica 20V - reforço', idadeMinMeses: 12 },
+    { key: 'meningRef', label: 'Meningocócica ACWY', idadeMinMeses: 12 },
     { key: 'triplice2', label: 'Tríplice 2', idadeMinMeses: 15 },
     { key: 'dtpR1', label: 'DTP ref 1', idadeMinMeses: 15 },
-    { key: 'vopR1', label: 'VOP ref 1', idadeMinMeses: 15 },
+    { key: 'vopR1', label: 'VIP ref 1', idadeMinMeses: 15 },
+    { key: 'varicela1', label: 'Varicela 1', idadeMinMeses: 15 },
+    { key: 'hepA', label: 'Hep A', idadeMinMeses: 15 },
 
-    { key: 'dtpR2', label: 'DTP ref 2', idadeMinMeses: 18 },
-    { key: 'vopR2', label: 'VOP ref 2', idadeMinMeses: 18 }
+    { key: 'dtpR2', label: 'DTP ref 2', idadeMinMeses: 48 },
+    { key: 'vopR2', label: 'VIP ref 2', idadeMinMeses: 48 },
+    { key: 'varicela2', label: 'Varicela 2', idadeMinMeses: 48 },
+    { key: 'faRef', label: 'FA reforço', idadeMinMeses: 48 },
+    { key: 'hpv', label: 'HPV4', idadeMinMeses: 108 }
   ];
 
   function vacinasPendentes(child, idadeMeses) {
@@ -1295,6 +1334,9 @@
         pendentes.push(v.label);
       }
     });
+    if (idadeMeses >= 18 && idadeMeses < 72 && !vac.influenzaAnual) {
+      pendentes.push('Influenza anual (campanha/ano atual)');
+    }
     return pendentes;
   }
 
